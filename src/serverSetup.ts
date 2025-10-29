@@ -192,7 +192,7 @@ async function buildTools(
       const url = `${getUrlBase()}${interpolatedPath}${
         queryString ? `?${queryString}` : ""
       }`;
-      console.debug(`Sending request to ${url}`);
+      console.error(`Sending request to ${url}`);
 
       try {
         const response = await fetch(url, {
@@ -232,7 +232,7 @@ export async function createServer(requestApiKey?: string) {
     });
 
     const specUrl = getOpenApiUrl();
-    console.debug(`Using API spec from ${specUrl}`);
+    console.error(`Using API spec from ${specUrl}`);
 
     // const isWHN = await isWarehouseNative();
     // For now, lets give everyone false here as the WHN flag isn't consistent

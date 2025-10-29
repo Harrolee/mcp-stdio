@@ -22,13 +22,13 @@ async function main() {
         server = await createServer(statsigApiKey);
       } else {
         // Use the default server with environment variable API key if available
-        console.debug("No API key found in request, using environment variable if available");
+        console.error("No API key found in request, using environment variable if available");
       }
-      
+
       // Create transport
       transport = new SSEServerTransport("/messages", res);
       server.connect(transport);
-      console.debug("Statsig MCP Server connected via SSE");
+      console.error("Statsig MCP Server connected via SSE");
     });
     
     app.post("/messages", (req, res) => {
@@ -41,7 +41,7 @@ async function main() {
     
     const port = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
     app.listen(port, () => {
-      console.debug(`Statsig MCP Server running on SSE at http://localhost:${port}/sse`);
+      console.error(`Statsig MCP Server running on SSE at http://localhost:${port}/sse`);
     });
   } else {
     // Default to stdio transport with environment variable API key

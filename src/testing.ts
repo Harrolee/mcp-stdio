@@ -156,11 +156,7 @@ export class OpenApiToZod {
     for (const [path, pathItem] of Object.entries(this.openApiSpec.paths)) {
       for (const method of this.HTTP_METHODS) {
         const operation = pathItem[method];
-        if (
-          !operation ||
-          !operation.tags ||
-          !operation.tags.includes(this.INCLUDE_TAG)
-        ) {
+        if (!operation) {
           continue;
         }
 
@@ -191,9 +187,10 @@ export class OpenApiToZod {
           pathParameters,
           ending,
           description: operation.description,
-          isWHN:
+          isWHN: !!(
             operation.tags &&
-            operation.tags.some((tag) => tag.includes(this.WHN_TAG_SUBSTR)),
+            operation.tags.some((tag) => tag.includes(this.WHN_TAG_SUBSTR))
+          ),
         });
       }
     }
